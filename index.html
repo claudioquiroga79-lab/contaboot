@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETP Futuro - Proyecto ContaBot</title>
+    <!-- Inclusión de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclusión de Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos para el diseño futurista */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a23; /* Azul noche muy oscuro */
+            color: #e0e0e0;
+        }
+        
+        /* Efecto de neón para títulos */
+        .neon-text {
+            color: #67e8f9; /* Cian brillante */
+            text-shadow:
+                0 0 5px #67e8f9,
+                0 0 10px #67e8f9,
+                0 0 20px #67e8f9;
+        }
+
+        .neon-text-secondary {
+            color: #f472b6; /* Rosa brillante */
+            text-shadow:
+                0 0 5px #f472b6,
+                0 0 10px #f472b6;
+        }
+
+        /* Contenedores con bordes sutiles */
+        .card {
+            background-color: rgba(17, 24, 39, 0.8); /* Fondo de tarjeta semi-transparente */
+            border: 1px solid #1f2937; /* Borde de panel */
+            backdrop-filter: blur(5px);
+            border-radius: 0.75rem; /* Bordes redondeados */
+        }
+
+        /* Botones con acento neón */
+        .btn-primary {
+            @apply px-5 py-2 rounded-lg font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition-all duration-300;
+            box-shadow: 0 0 10px #67e8f9, 0 0 5px #67e8f9 inset;
+        }
+        
+        .btn-secondary {
+             @apply px-4 py-2 rounded-lg font-semibold text-white bg-pink-600 hover:bg-pink-500 transition-all duration-300;
+             box-shadow: 0 0 10px #f472b6, 0 0 5px #f472b6 inset;
+        }
+
+        /* Estilo para Textarea */
+        textarea {
+            @apply w-full p-4 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 focus:ring-2 focus:ring-cyan-500 focus:outline-none transition-all;
+            resize: vertical;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a23;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #67e8f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22d3ee;
+        }
+
+        /* Animación de entrada */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    
+    <!-- Encabezado y Navegación -->
+    <header class="sticky top-0 z-50 w-full card shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <div class="flex items-center space-x-2">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-cyan-400">
+                    <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 7L12 12L22 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 4.5L7 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-2xl font-black neon-text">ETP Futuro</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#inicio" class="nav-link text-gray-300 hover:text-cyan-400 font-semibold transition-colors">Inicio</a>
+                
+                <!-- Dropdown para Módulos -->
+                <div class="relative group">
+                    <button class="nav-link text-gray-300 hover:text-cyan-400 font-semibold transition-colors flex items-center">
+                        Módulos <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-56 card opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100">
+                        <div class="py-2">
+                            <a href="#modulo1" class="nav-link-module block px-4 py-2 text-sm text-gray-200 hover:bg-cyan-800">Módulo 1: Inmersión</a>
+                            <a href="#modulo2" class="nav-link-module block px-4 py-2 text-sm text-gray-200 hover:bg-cyan-800">Módulo 2: Diseño</a>
+                            <a href="#modulo3" class="nav-link-module block px-4 py-2 text-sm text-gray-200 hover:bg-cyan-800">Módulo 3: Desarrollo</a>
+                            <a href="#modulo4" class="nav-link-module block px-4 py-2 text-sm text-gray-200 hover:bg-cyan-800">Módulo 4: Pruebas</a>
+                            <a href="#modulo5" class="nav-link-module block px-4 py-2 text-sm text-gray-200 hover:bg-cyan-800">Módulo 5: Presentación</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#progreso" class="nav-link btn-primary">Mi Progreso</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenedor Principal de Contenido -->
+    <main id="content-area" class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- El contenido se cargará aquí por JS -->
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center p-6 text-gray-500 text-sm mt-12 border-t border-gray-800">
+        Plataforma de Aprendizaje Basado en Proyectos (ABP) para la ETP.
+        <div id="auth-status" class="mt-2 text-xs">Conectando...</div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- 1. CONFIGURACIÓN Y CONTENIDO DE LA PÁGINA ---
+
+        // Contenido HTML para cada página
+        const pageContent = {
+            inicio: `
+                <div class="text-center fade-in">
+                    <h1 class="text-5xl font-black neon-text mb-4">Proyecto ContaBot</h1>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                        Una plataforma de Aprendizaje Basado en Proyectos (ABP) para desarrollar tu futuro profesional.
+                        Aquí integrarás Programación y Sistemas Contables para crear un Agente de IA real.
+                    </p>
+                    <img src="https://placehold.co/800x400/0a0a23/67e8f9?text=Agente+de+IA+Contable" alt="Banner del Proyecto ContaBot" class="rounded-lg shadow-2xl mx-auto border-2 border-cyan-700">
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="card p-6">
+                            <i data-lucide="target" class="w-12 h-12 text-pink-400 mx-auto mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-3 neon-text-secondary">Desarrolla Capacidades</h3>
+                            <p class="text-gray-400">Aprende a resolver problemas complejos, fomenta tu pensamiento crítico y colabora en equipo.</p>
+                        </div>
+                        <div class="card p-6">
+                            <i data-lucide="briefcase" class="w-12 h-12 text-pink-400 mx-auto mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-3 neon-text-secondary">Conecta con el Trabajo</h3>
+                            <p class="text-gray-400">Cierra la brecha entre la escuela y el mundo laboral creando un producto con valor real.</p>
+                        </div>
+                        <div class="card p-6">
+                            <i data-lucide="brain" class="w-12 h-12 text-pink-400 mx-auto mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-3 neon-text-secondary">Aprende a Aprender</h3>
+                            <p class="text-gray-400">Domina herramientas de IA (Industria 4.0) y desarrolla autonomía para tu futuro.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            modulo1: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Módulo 1: Inmersión e Investigación</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Objetivo de la Fase</h2>
+                            <p class="text-gray-300 mb-4">Comprender el problema a fondo. Investigaremos la normativa contable y las herramientas de IA disponibles. Es el momento de definir el alcance de nuestro "ContaBot".</p>
+                            <h3 class="text-xl font-semibold text-gray-200 mb-3">Tareas Clave</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-400">
+                                <li>Analizar la estructura de facturas (tipos A, B, C).</li>
+                                <li>Investigar la normativa fiscal del Libro de IVA Digital en Argentina.</li>
+                                <li>Explorar herramientas: N8N, Open Router y modelos LLM.</li>
+                                <li>Definir los requerimientos exactos del sistema.</li>
+                            </ul>
+                        </div>
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Video Orientativo 1</h2>
+                            <p class="text-gray-400 mb-4">Este video nos introduce al concepto de Aprendizaje Basado en Proyectos (ABP).</p>
+                            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden border border-cyan-700">
+                                <iframe src="https://www.youtube.com/embed/_9mQcLWtFL4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            modulo2: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Módulo 2: Diseño y Planificación</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Objetivo de la Fase</h2>
+                            <p class="text-gray-300 mb-4">Traducir nuestra investigación en un plan de acción. Diseñaremos la arquitectura de la solución y planificaremos el desarrollo, distribuyendo tareas en el equipo.</p>
+                            <h3 class="text-xl font-semibold text-gray-200 mb-3">Tareas Clave</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-400">
+                                <li>Diseñar el flujo de datos (workflow) en N8N.</li>
+                                <li>Definir los campos de datos exactos a extraer (CUIT, fecha, neto, IVA, total).</li>
+                                <li>Seleccionar los modelos de IA específicos en Open Router.</li>
+                                <li>Crear un cronograma de sprints o hitos del proyecto.</li>
+                            </ul>
+                        </div>
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Video Orientativo 2</h2>
+                            <p class="text-gray-400 mb-4">Explorando la mentalidad necesaria para la resolución de problemas y el pensamiento crítico.</p>
+                            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden border border-cyan-700">
+                                <iframe src="https://www.youtube.com/embed/CPkqvvH6xdk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            modulo3: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Módulo 3: Desarrollo e Integración</h1>
+                    <p class="text-lg text-gray-300 max-w-3xl mb-8">
+                        ¡Manos a la obra! En esta fase construimos el agente de IA, conectamos las APIs y programamos la lógica de negocio.
+                    </p>
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Tareas Clave de Desarrollo</h2>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>Instalar y configurar la instancia de N8N en la nube.</li>
+                            <li>Construir los nodos para recibir las facturas (ej. por email o chatbot).</li>
+                            <li>Conectar con la API de Open Router y configurar el modelo LLM.</li>
+                            <li>Programar la lógica para procesar los datos extraídos y formatearlos.</li>
+                            <li>Validar la precisión de la extracción de datos con facturas de prueba.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            modulo4: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Módulo 4: Pruebas y Refinamiento</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Objetivo de la Fase</h2>
+                            <p class="text-gray-300 mb-4">Asegurar que nuestra solución sea robusta. Probaremos el "ContaBot" con un lote grande y variado de facturas para encontrar errores, medir la eficiencia y refinar la lógica.</p>
+                            <h3 class="text-xl font-semibold text-gray-200 mb-3">Tareas Clave</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-400">
+                                <li>Crear un set de datos de prueba (facturas con casos borde, borrosas, etc.).</li>
+                                <li>Ejecutar pruebas de estrés y precisión.</li>
+                                <li>Documentar errores (bugs) y realizar iteraciones de mejora.</li>
+                                <li>Optimizar los "prompts" de la IA para mejorar la extracción de datos.</li>
+                                <li>Redactar el manual de usuario y la documentación técnica.</li>
+                            </ul>
+                        </div>
+                        <div class="card p-6">
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Video Orientativo 3</h2>
+                            <p class="text-gray-400 mb-4">La importancia de la iteración y el refinamiento en el proceso creativo y técnico.</p>
+                            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden border border-cyan-700">
+                                <iframe src="https://www.youtube.com/embed/OcM16gCD8o4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            modulo5: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Módulo 5: Presentación y Reflexión</h1>
+                    <p class="text-lg text-gray-300 max-w-3xl mb-8">
+                        Es hora de mostrar nuestro trabajo y reflexionar sobre el aprendizaje. Defenderemos el proyecto y conectaremos la experiencia con nuestras futuras carreras.
+                    </p>
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold mb-4 neon-text-secondary">Tareas Clave</h2>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li>Preparar una defensa del producto "ContaBot", demostrando su funcionamiento.</li>
+                            <li>Argumentar las decisiones de diseño y tecnología tomadas.</li>
+                            <li>Presentar el proyecto a docentes y compañeros.</li>
+                            <li>Reflexionar en la bitácora personal: ¿Qué aprendí? ¿Cómo cambió mi visión? ¿Qué competencias desarrollé?</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            progreso: `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-black neon-text mb-6">Mi Progreso</h1>
+                    <div id="loading-logbooks" class="text-center text-cyan-400">Cargando bitácoras desde la nube...</div>
+                    
+                    <div id="logbooks-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <!-- Bitácora Personal -->
+                        <div>
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary flex items-center">
+                                <i data-lucide="user" class="w-6 h-6 mr-2"></i> Bitácora Personal (Aprender a Ser)
+                            </h2>
+                            <p class="text-sm text-gray-400 mb-3">Usa este espacio para reflexionar sobre tu proceso: ¿Qué desafíos encontraste? ¿Cómo te sentiste? ¿Qué descubriste sobre tu forma de trabajar?</p>
+                            <textarea id="personal-log" rows="15" placeholder="Escribe tu reflexión personal aquí..."></textarea>
+                        </div>
+                        
+                        <!-- Bitácora de Proyecto -->
+                        <div>
+                            <h2 class="text-2xl font-bold mb-4 neon-text-secondary flex items-center">
+                                <i data-lucide="server" class="w-6 h-6 mr-2"></i> Bitácora de Proyecto (Aprender a Hacer)
+                            </h2>
+                            <p class="text-sm text-gray-400 mb-3">Registra el avance técnico: Decisiones de diseño, problemas de código, APIs probadas, resultados de las pruebas, ideas para mejorar.</p>
+                            <textarea id="project-log" rows="15" placeholder="Escribe el registro técnico del proyecto aquí..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-12">
+                        <button id="save-log" class="btn-primary text-lg px-8 py-3">
+                            <i data-lucide="save" class="w-5 h-5 inline-block mr-2"></i> Guardar Bitácoras en la Nube
+                        </button>
+                        <div id="save-status" class="mt-2 text-green-400 h-5"></div>
+                    </div>
+                    
+                    <!-- Entrega Final -->
+                    <div class="card p-8">
+                        <h2 class="text-3xl font-bold mb-6 text-center neon-text">Entrega de Proyecto Final</h2>
+                        <p class="text-center text-gray-400 mb-6">Sube el archivo final de tu proyecto (documentación, enlace al workflow, etc.) o envíalo directamente a Google Classroom.</p>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                            <div class="w-full sm:w-auto">
+                                <label for="project-upload" class="w-full btn-secondary cursor-pointer flex items-center justify-center px-6 py-3">
+                                    <i data-lucide="upload" class="w-5 h-5 mr-2"></i> Seleccionar Archivo
+                                </label>
+                                <input type="file" id="project-upload" class="hidden">
+                                <span id="file-name" class="text-sm text-gray-500 block text-center mt-2">Ningún archivo seleccionado.</span>
+                            </div>
+                            <a href="https://classroom.google.com/" target="_blank" class="btn-primary text-lg px-8 py-3 flex items-center justify-center">
+                                <i data-lucide="link" class="w-5 h-5 mr-2"></i> Enviar a Classroom
+                            </a>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-600 mt-4 text-center" id="user-id-display"></div>
+                </div>
+            `
+        };
+
+        // --- 2. LÓGICA DE FIREBASE ---
+
+        // Configuración (se inyectará en tiempo de ejecución)
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, db, auth;
+        let userId = null;
+        let bitacoraDocRef = null;
+        let unsubscribeLogbooks = () => {}; // Función para detener el listener de onSnapshot
+
+        // Elementos del DOM
+        const contentArea = document.getElementById('content-area');
+        const authStatus = document.getElementById('auth-status');
+
+        /**
+         * Inicializa Firebase y la autenticación
+         */
+        async function initializeFirebase() {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('Debug'); // Habilitar logs de Firestore
+
+                authStatus.textContent = 'Autenticando...';
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        authStatus.textContent = `Conectado como: ${userId.substring(0, 8)}...`;
+                        
+                        // Una vez autenticado, cargamos la página de inicio
+                        navigateTo('inicio');
+                    } else {
+                        userId = null;
+                        authStatus.textContent = 'Error de conexión. Intente recargar.';
+                        contentArea.innerHTML = `<p class="text-red-500">Error de autenticación.</p>`;
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error al inicializar Firebase:", error);
+                authStatus.textContent = 'Error de inicialización de Firebase.';
+                contentArea.innerHTML = `<p class="text-red-500">Error al conectar con la base de datos. Verifique la consola.</p>`;
+            }
+        }
+
+        /**
+         * Carga los datos de las bitácoras desde Firestore
+         */
+        function loadLogbooks() {
+            if (!userId) return;
+
+            const personalLog = document.getElementById('personal-log');
+            const projectLog = document.getElementById('project-log');
+            const loadingDiv = document.getElementById('loading-logbooks');
+            const containerDiv = document.getElementById('logbooks-container');
+            const userIdDisplay = document.getElementById('user-id-display');
+
+            if (!personalLog || !projectLog || !loadingDiv || !containerDiv) return;
+
+            // Definir la referencia al documento del usuario
+            bitacoraDocRef = doc(db, 'artifacts', appId, 'users', userId, 'bitacoras', 'data');
+            userIdDisplay.textContent = `ID de Usuario: ${userId}`;
+
+            // Detener cualquier listener anterior
+            unsubscribeLogbooks();
+
+            // Escuchar cambios en tiempo real
+            unsubscribeLogbooks = onSnapshot(bitacoraDocRef, (docSnap) => {
+                loadingDiv.classList.add('hidden');
+                containerDiv.classList.remove('hidden');
+                
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    personalLog.value = data.personal || '';
+                    projectLog.value = data.proyecto || '';
+                } else {
+                    console.log("No existe documento de bitácora, se creará uno nuevo al guardar.");
+                    personalLog.value = '';
+                    projectLog.value = '';
+                }
+            }, (error) => {
+                console.error("Error al cargar bitácoras: ", error);
+                loadingDiv.textContent = "Error al cargar datos.";
+            });
+        }
+
+        /**
+         * Guarda los datos de las bitácoras en Firestore
+         */
+        async function saveLogbooks() {
+            if (!bitacoraDocRef) return;
+
+            const personalLog = document.getElementById('personal-log');
+            const projectLog = document.getElementById('project-log');
+            const saveStatus = document.getElementById('save-status');
+            
+            if (!personalLog || !projectLog || !saveStatus) return;
+
+            saveStatus.textContent = 'Guardando...';
+
+            try {
+                await setDoc(bitacoraDocRef, {
+                    personal: personalLog.value,
+                    proyecto: projectLog.value,
+                    lastUpdated: new Date().toISOString()
+                }, { merge: true }); // Merge para no sobrescribir otros campos si existieran
+
+                saveStatus.textContent = '¡Guardado en la nube!';
+                setTimeout(() => saveStatus.textContent = '', 2000);
+
+            } catch (error) {
+                console.error("Error al guardar bitácoras: ", error);
+                saveStatus.textContent = 'Error al guardar.';
+            }
+        }
+
+        /**
+         * Maneja la navegación SPA (Single Page Application)
+         */
+        function navigateTo(pageName) {
+            // Detener el listener de la bitácora si salimos de la página de progreso
+            if (pageName !== 'progreso') {
+                unsubscribeLogbooks();
+            }
+
+            // Cargar el contenido HTML
+            contentArea.innerHTML = pageContent[pageName] || `<p>Página no encontrada.</p>`;
+            
+            // Re-inicializar iconos de Lucide
+            lucide.createIcons();
+
+            // Si la página es "progreso", iniciar la carga de datos
+            if (pageName === 'progreso') {
+                if (userId) {
+                    loadLogbooks();
+                } else {
+                    // Esperar a que la autenticación termine si aún no lo ha hecho
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) loadLogbooks();
+                    });
+                }
+            }
+        }
+
+        // --- 3. MANEJADORES DE EVENTOS ---
+
+        // Iniciar Firebase al cargar la página
+        window.addEventListener('DOMContentLoaded', initializeFirebase);
+
+        // Manejador de navegación
+        document.body.addEventListener('click', (e) => {
+            const navLink = e.target.closest('a.nav-link, a.nav-link-module');
+            if (navLink) {
+                e.preventDefault();
+                const pageName = navLink.getAttribute('href').substring(1);
+                navigateTo(pageName);
+                window.location.hash = pageName; // Actualizar URL hash
+            }
+        });
+
+        // Manejador de eventos para botones dinámicos (bitácora y subida de archivo)
+        contentArea.addEventListener('click', (e) => {
+            // Botón de guardar bitácora
+            if (e.target.id === 'save-log') {
+                saveLogbooks();
+            }
+        });
+
+        contentArea.addEventListener('change', (e) => {
+             // Input de archivo
+            if (e.target.id === 'project-upload') {
+                const fileNameSpan = document.getElementById('file-name');
+                if (e.target.files && e.target.files.length > 0) {
+                    fileNameSpan.textContent = e.target.files[0].name;
+                } else {
+                    fileNameSpan.textContent = 'Ningún archivo seleccionado.';
+                }
+            }
+        });
+        
+        // Cargar página basada en el Hash URL al inicio (si existe)
+        window.addEventListener('hashchange', () => {
+            const pageName = window.location.hash.substring(1) || 'inicio';
+            navigateTo(pageName);
+        });
+
+        // Carga inicial
+        const initialPage = window.location.hash.substring(1) || 'inicio';
+        // La navegación inicial se mueve a después de la autenticación
+        // navigateTo(initialPage); 
+
+    </script>
+</body>
+</html>
